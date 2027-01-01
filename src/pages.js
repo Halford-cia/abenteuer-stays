@@ -72,8 +72,8 @@ export function home(stays) {
       <p>Averaging ${reviewSnapshot.hostRating} out of 5. Hosted by Victoria, an Airbnb Superhost, with ${stays.filter(stay => stay.favorite).length} of our ${stays.length} stays named Guest Favorites.</p>
       <p class="proof-source">Airbnb, ${reviewSnapshot.date}</p></div></div></section>
     <section class="doubts shell" aria-labelledby="doubts-title"><h2 id="doubts-title">Go on, ask</h2>
-      <dl><div><dt>Will we hear the neighbors?</dt><dd>The domes and tents sit about 150 to 300 feet apart, each with its own hot tub.</dd></div>
-      <div><dt>Are we too far from everything?</dt><dd>Allow roughly 15 to 20 minutes from the domes and tents to downtown Fredericksburg.</dd></div>
+      <dl><div><dt>Will we hear the neighbors?</dt><dd>Once in a while, but it’s uncommon. The domes and tents sit about 150 to 300 feet apart, with no line of sight between them.</dd></div>
+      <div><dt>Are we too far from everything?</dt><dd>Allow about 22 minutes from the domes and tents to downtown Fredericksburg.</dd></div>
       <div><dt>Can the dog come?</dt><dd>Yes, to ${new Intl.ListFormat('en-US').format(stays.filter(stay => stay.petsAllowed).map(stay => stay.name))}. Service animals are welcome everywhere.</dd></div></dl>
       <a class="text-link" href="/faq/">More answers</a></section>
     <section class="finale" aria-labelledby="finale-title"><div class="finale-scene">
