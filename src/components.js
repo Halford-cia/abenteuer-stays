@@ -20,7 +20,7 @@ export const mark = `<svg viewBox="0 0 44 48" class="mark" fill="none" stroke="c
 </svg>`;
 const brand = `<a class="brand" href="/" aria-label="Stay Eden home">${mark}<span>Stay Eden</span></a>`;
 export const arrow = side => `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="${side === 'back' ? 'm14 5-7 7 7 7' : 'm10 5 7 7-7 7'}"/></svg>`;
-export const eyebrow = label => `<p class="eyebrow"><span class="short-rule" aria-hidden="true"></span>${escapeHtml(label)}</p>`;
+export const eyebrow = label => `<p class="eyebrow">${escapeHtml(label)}</p>`;
 export const siteLinks = [['/stays/','The stays'],['/experiences/','Field guide'],['/extras/','Stay extras'],['/about/','About'],['/faq/','FAQ'],['/contact/','Contact']];
 
 function link([href, name], route) {

@@ -4,20 +4,21 @@ import { guide, instagram, paymentSafety, reviewSnapshot } from '../data/editori
 
 // Cut-outs that stand in front of type. Each matches its photograph pixel for pixel.
 const layers = {
-  tent: {alt:'Cherry Cove’s canvas tent, lit from within beneath a pink evening sky',
-    back:'/images/cherry-1-wide-960.avif 960w, /images/cherry-1-wide-1280.avif 1280w, /images/cherry-1-wide-2048.avif 2048w',
-    front:'/images/cherry-front-960.avif 960w, /images/cherry-front-1440.avif 1440w, /images/cherry-front-2048.avif 2048w'},
+  dome: {alt:'Treehouse Serenity Dome glowing on its raised deck at dusk, string lights beneath it',
+    back:'/images/serenity-1-wide-960.avif 960w, /images/serenity-1-wide-1280.avif 1280w, /images/serenity-1-wide-2560.avif 2560w',
+    front:'/images/serenity-front-960.avif 960w, /images/serenity-front-1440.avif 1440w, /images/serenity-front-2560.avif 2560w'},
   moon: {back:'/images/lunar-night-720.avif 720w, /images/lunar-night-1440.avif 1440w',
     front:'/images/lunar-night-front-720.avif 720w, /images/lunar-night-front-1440.avif 1440w'}
 };
-export const heroLayers = layers.tent;
-export const heroSizes = 'max(100vw, 150svh)';
+export const heroLayers = layers.dome;
+export const heroSizes = '(max-aspect-ratio: 1) 215vw, max(100vw, 125svh)';
+const finaleSizes = 'max(100vw, 122svh)';
 const first = srcset => srcset.split(' ')[0];
 
 function hour(stay, image, {label, title, copy, href, link}) {
   return `<section class="hour" aria-label="${label}"><div class="hour-frame">${picture(image)}</div>
     <div class="hour-copy shell"><p class="hour-label">${label}</p><h2>${title}</h2><p class="hour-text">${copy}</p><a class="text-link" href="${href}">${link}</a></div>
-    <a class="hour-place" href="${stayPath(stay)}">Seen at ${stay.name}</a></section>`;
+    ${href === stayPath(stay) ? '' : `<a class="hour-place" href="${stayPath(stay)}">${stay.name}</a>`}</section>`;
 }
 
 function stayIndex(stays) {
@@ -27,7 +28,7 @@ function stayIndex(stays) {
     <ul class="stay-index">${stays.map(stay => `<li><a class="index-link" href="${stayPath(stay)}" data-cursor="Enter">
       <span class="index-image stay-frame" style="view-transition-name:stay-${stay.slug}">
         ${picture(stay.photos[0],{sizes:'(max-width: 759px) 78vw, 64vw'})}</span>
-      <span class="index-name">${stay.name}</span><span class="index-meta">${capacity(stay)}</span><span class="index-feature">${h(stay.line)}</span></a></li>`).join('')}</ul>
+      <span class="index-name">${stay.name}</span><span class="index-detail"><span class="index-feature">${h(stay.line)}</span><span class="index-meta">${stay.type}, ${capacity(stay)}</span></span></a></li>`).join('')}</ul>
     <div class="index-controls reel-controls" hidden><button data-index-step="-1" aria-label="Previous stay">${arrow('back')}</button>
       <button data-index-step="1" aria-label="Next stay">${arrow('next')}</button></div></div></section>`;
 }
@@ -39,9 +40,9 @@ export function home(stays) {
   const largest = Math.max(...stays.map(stay => stay.guests));
   return `<section class="hero" aria-labelledby="hero-title" data-hero>
     <div class="hero-scene">
-      <img class="hero-back" src="${first(layers.tent.back)}" srcset="${layers.tent.back}" sizes="${heroSizes}" width="2048" height="1365" alt="${layers.tent.alt}" fetchpriority="high">
+      <img class="hero-back" src="${first(layers.dome.back)}" srcset="${layers.dome.back}" sizes="${heroSizes}" width="2560" height="1920" alt="${layers.dome.alt}" fetchpriority="high">
       <h1 id="hero-title"><span>Let it</span> <span>get dark</span></h1>
-      <img class="hero-front" src="${first(layers.tent.front)}" srcset="${layers.tent.front}" sizes="${heroSizes}" width="2048" height="990" alt="Foreground of the same view" aria-hidden="true">
+      <img class="hero-front" src="${first(layers.dome.front)}" srcset="${layers.dome.front}" sizes="${heroSizes}" width="2560" height="806" alt="Foreground of the same view" aria-hidden="true">
     </div>
     <div class="hero-body shell">
       <p>Ten private hideaways in the Texas Hill Country, made for the hours after sunset.</p>
@@ -63,9 +64,9 @@ export function home(stays) {
       <p>Averaging ${reviewSnapshot.hostRating} out of 5. Hosted by Victoria, an Airbnb Superhost, with ${stays.filter(stay => stay.favorite).length} of our ${stays.length} stays named Guest Favorites.</p>
       <p class="proof-source">Airbnb, ${reviewSnapshot.date}</p></div></div></section>
     <section class="finale" aria-labelledby="finale-title"><div class="finale-scene">
-      <img src="${first(layers.moon.back)}" srcset="${layers.moon.back}" sizes="${heroSizes}" width="1440" height="1080" alt="${h(bySlug('lunar-dome').photos[3].alt)}" loading="lazy">
+      <img src="${first(layers.moon.back)}" srcset="${layers.moon.back}" sizes="${finaleSizes}" width="1440" height="1080" alt="${h(bySlug('lunar-dome').photos[3].alt)}" loading="lazy">
       <h2 id="finale-title">Stay</h2>
-      <img class="finale-front" src="${first(layers.moon.front)}" srcset="${layers.moon.front}" sizes="${heroSizes}" width="1440" height="1080" alt="Foreground of the same view" aria-hidden="true" loading="lazy"></div>
+      <img class="finale-front" src="${first(layers.moon.front)}" srcset="${layers.moon.front}" sizes="${finaleSizes}" width="1440" height="1080" alt="Foreground of the same view" aria-hidden="true" loading="lazy"></div>
       <div class="finale-copy shell"><p>The light’s already on.</p><div><a class="button" href="/stays/#collection">Find your stay</a>
       <a class="text-link" href="/contact/">Ask your hosts</a></div></div></section>`;
 }
@@ -95,6 +96,7 @@ export function unit(stay, bundle, next) {
   const framed = hero.framed;
   const detail = stay.photos[1];
   const portrait = detail.height > detail.width;
+  const stills = [...stay.photos.slice(2), ...stay.photos.slice(0, 2)];
   const facts = [capacity(stay), stay.type];
   if (stay.hotTub) facts.push(stay.amenities.includes('Two private hot tubs') ? 'Two private hot tubs' : 'Private hot tub');
   if (stay.cowboyPool) facts.push('Cowboy pool');
@@ -119,9 +121,9 @@ export function unit(stay, bundle, next) {
     ${bookingPanel(stay)}</div>
     <section class="shell gallery-section"><div class="section-heading"><h2>Stills</h2>
       <div class="reel-controls" hidden><button data-reel="-1" aria-label="Scroll gallery back">${arrow('back')}</button><button data-reel="1" aria-label="Scroll gallery forward">${arrow('next')}</button></div></div>
-    <div class="gallery">${stay.photos.map((image, i) => `<figure style="--ratio:${(image.width / image.height).toFixed(3)}"><a href="${image.src}" data-photo="${i}" data-caption="${h(image.caption)}" data-cursor="Open" aria-label="Enlarge photo ${i+1}. ${h(image.alt)}">${photo(image,{sizes:'(min-width: 760px) 60vw, 82vw'})}</a><figcaption>${h(image.caption)}</figcaption></figure>`).join('')}</div>
-    <dialog class="lightbox" aria-labelledby="gallery-name"><div class="lightbox-bar"><h3 id="gallery-name">${stay.name} gallery</h3><button type="button" data-close>Close</button></div>
-    <div class="lightbox-content"></div><div class="lightbox-controls"><button type="button" data-step="-1">Previous</button><p data-gallery-status aria-live="polite"></p><button type="button" data-step="1">Next</button></div></dialog>
+    <div class="gallery">${stills.map((image, i) => `<figure style="--ratio:${(image.width / image.height).toFixed(3)}"><a href="${image.src}" data-photo="${i}" data-caption="${h(image.caption)}" data-cursor="Open" aria-label="Enlarge photo ${i+1}. ${h(image.alt)}">${photo(image,{sizes:'(min-width: 760px) 60vw, 82vw'})}</a><figcaption>${h(image.caption)}</figcaption></figure>`).join('')}</div>
+    <dialog class="lightbox" aria-labelledby="gallery-name"><div class="lightbox-bar"><h3 id="gallery-name">${stay.name}</h3><button type="button" data-close>Close</button></div>
+    <div class="lightbox-content"></div><div class="lightbox-controls"><button type="button" data-step="-1" aria-label="Previous photo">${arrow('back')}</button><p data-gallery-status aria-live="polite"></p><button type="button" data-step="1" aria-label="Next photo">${arrow('next')}</button></div></dialog>
     </section>
     <section class="next-stay"><a href="${stayPath(next)}" data-cursor="Enter">${photo(next.photos[0])}<span class="next-copy shell"><span>Or wander on to</span><strong>${next.name}</strong><em>${h(next.line)}</em></span></a></section>`;
 }

@@ -27,7 +27,7 @@ Node 22 or later builds plain HTML from src/ and data/ into dist/. Each route wo
   - Log only the listing id, the dates and a status; never log guest details, tokens or response bodies.
 - Update the site and its structured data from the same facts. Use the actual unit's photos, descriptive alt text, reserved image dimensions and responsive image sizes. Give replacement photos and social images new filenames so guests receive the updated image under the one-year immutable cache. Respect reduced motion.
 - Two voices per photo and stay (Hank 2027-01-01): `caption` in data/photos.json and `line`/`story` in data/stays.json are what guests read, and they stay conceptual and inspiring, never a literal description. `alt`, `feature` and `description` stay literal: they serve screen readers, metadata and the facts under "What’s here". A conceptual line must still be true of that stay.
-- The homepage opening and closing put type behind a cut-out of the photo. `cherry-front-*` and `lunar-night-front-*` must match their photographs pixel for pixel; replace both together.
+- The homepage opening and closing put type behind a cut-out of the photo. `serenity-front-*` and `lunar-night-front-*` must match their photographs pixel for pixel; replace both together. At rest the cut-out must never cover a letter of the opening headline (Hank 2027-01-01).
 - Build and check on a feature branch. Open a PR against main. Every merge is Hank's.
 
 ## Deploy

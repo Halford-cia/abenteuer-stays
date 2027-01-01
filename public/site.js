@@ -123,7 +123,7 @@ function setupGallery() {
       previous.classList.remove('current');
       setTimeout(() => previous.remove(), 400);
     }
-    dialog.querySelector('[data-gallery-status]').textContent = (selected + 1) + ' / ' + links.length + ' · ' + link.dataset.caption;
+    dialog.querySelector('[data-gallery-status]').textContent = link.dataset.caption + '\n' + (selected + 1) + ' of ' + links.length;
     const preload = new Image();
     preload.src = links[(selected + 1) % links.length].href;
   }
@@ -185,7 +185,8 @@ function setupIndex() {
     selected = link;
     selected.classList.add('selected');
   }
-  select(index.querySelector('.index-link:focus') || index.querySelector('.index-link'));
+  // The opening already shows the first stay, so the list starts on another.
+  select(index.querySelector('.index-link:focus') || index.querySelectorAll('.index-link')[3]);
   index.classList.add('has-preview');
   index.addEventListener('focusin', event => select(event.target.closest('.index-link')));
   index.addEventListener('pointerover', event => {
