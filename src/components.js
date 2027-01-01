@@ -51,7 +51,7 @@ export const lit = text => text.split(' ').map((word, i) => `<span class="lit" s
 export function photo(image, {sizes = '100vw', priority = false, className = ''} = {}) {
   return `<img src="${image.src}" srcset="${image.small} ${Math.min(640, image.width)}w, ${image.medium ? image.medium + " 960w, " : ""}${image.src} ${image.width}w"
     sizes="${sizes}" width="${image.width}" height="${image.height}" alt="${escapeHtml(image.alt)}"
-    class="${className}" ${image.tone ? `style="background-color:${image.tone}"` : ''} ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+    class="${className}" ${image.tone ? `style="background:${image.tone} url('${image.blur}') center/cover"` : ''} ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
 // The portrait crop is reserved for full-height mobile heroes.

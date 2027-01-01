@@ -175,6 +175,7 @@ function setupReveals() {
   });
 }
 
+// Ten strips share one frame. The one pointed at, focused or tapped opens; an open strip is a link.
 function setupIndex() {
   const index = document.querySelector('.stay-index');
   if (!index) return;
@@ -185,32 +186,23 @@ function setupIndex() {
     selected = link;
     selected.classList.add('selected');
   }
-  // The opening already shows the first stay, so the list starts on another.
-  select(index.querySelector('.index-link:focus') || index.querySelectorAll('.index-link')[3]);
+  // The opening already shows the first stay, so the strips start on another.
+  select(index.querySelectorAll('.index-link')[3]);
   index.classList.add('has-preview');
-  index.addEventListener('focusin', event => select(event.target.closest('.index-link')));
-  index.addEventListener('pointerover', event => {
-    if (event.pointerType === 'mouse') select(event.target.closest('.index-link'));
+  index.addEventListener('focusin', event => {
+    const link = event.target.closest('.index-link');
+    if (link?.matches(':focus-visible')) select(link);
   });
-  const controls = document.querySelector('.index-controls');
-  controls.hidden = false;
-  function update() {
-    controls.firstElementChild.disabled = index.scrollLeft < 2;
-    controls.lastElementChild.disabled = index.scrollWidth - index.clientWidth - index.scrollLeft < 2;
-  }
-  controls.addEventListener('click', event => {
-    const button = event.target.closest('[data-index-step]');
-    if (!button) return;
-    const step = index.children[1].offsetLeft - index.children[0].offsetLeft;
-    index.scrollBy({left:step * Number(button.dataset.indexStep), behavior:reducedMotion.matches ? 'instant' : 'smooth'});
-  });
-  index.addEventListener('scroll', update, {passive:true});
-  window.addEventListener('resize', update, {passive:true});
+  // Only a moving mouse opens a strip; scrolling past under a still one does not.
   index.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
-    select(event.target.closest('.index-link'));
+    if (event.pointerType === 'mouse' && (event.movementX || event.movementY)) select(event.target.closest('.index-link'));
   }, {passive:true});
-  update();
+  index.addEventListener('click', event => {
+    const link = event.target.closest('.index-link');
+    if (!link || event.pointerType !== 'touch' || link === selected) return;
+    event.preventDefault();
+    select(link);
+  });
 }
 
 function setupCursor() {

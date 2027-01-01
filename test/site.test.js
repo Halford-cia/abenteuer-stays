@@ -136,6 +136,14 @@ test('guests read an evocative line for each photo while screen readers get a de
   }
 });
 
+test('photos show a small blurred placeholder while they load', () => {
+  for (const image of Object.values(photos).flat()) {
+    assert.match(image.blur, /^data:image\/webp;base64,[A-Za-z0-9+/=]+$/);
+    assert.ok(image.blur.length < 500, image.src);
+  }
+  assert.match(read('netlify.toml'), /img-src 'self' data:/);
+});
+
 test('the homepage guest finder leads to the filtered collection and the site policy allows it', () => {
   const home = htmlFor('/');
   assert.match(home, /<form class="finder" action="\/stays\/#collection" method="get">/);

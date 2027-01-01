@@ -24,6 +24,7 @@ export function bookingPanel(stay) {
       <label>Adults<select name="adults">${options}</select></label>
       <p class="booking-note">Add children and infants on Airbnb.</p>
       <button class="button dark" type="submit">${label}</button>
+      <p class="booking-note">Opens Airbnb with your dates filled in. You’ll see the full price there before you confirm.</p>
     </form><p class="booking-note">${provider} · <a href="${url}">Browse without dates</a></p>
     <details class="bundle-request"><summary>Request the $75 arrival bundle</summary>
       <p>After booking, copy this request into your Airbnb reservation thread.</p>
