@@ -10,6 +10,8 @@
     "rating": 4.86,
     "reviews": 244,
     "favorite": true,
+    "line": "Where the ground lets go.",
+    "story": "Somewhere between the branches and the stars, there is a bed that sways. Climb in with a book you won’t finish. Watch the light go blue, then gold, then out.",
     "feature": "A suspended king bed beneath the trees",
     "description": "Wake up among the branches, then take your coffee down to the suspended king bed below the deck. A soaking tub inside and a cowboy pool outside give you two very different ways to spend an afternoon.",
     "amenities": [
@@ -31,6 +33,8 @@
     "rating": 4.88,
     "reviews": 220,
     "favorite": true,
+    "line": "A private moon in the oaks.",
+    "story": "Night comes, and the dome becomes its own small moon. Bathe slowly. Shower in the treetops. Leave the rest to the dark.",
     "feature": "An outdoor shower among the treetops",
     "description": "Follow the deck to a suspended outdoor shower tucked into the trees. Back inside, a king bed and a deep soaking tub sit under the dome’s curved roof.",
     "amenities": [
@@ -54,6 +58,8 @@
     "rating": 4.89,
     "reviews": 272,
     "favorite": true,
+    "line": "Drift off at the edge of the woods.",
+    "story": "The trees close in, and the day loosens its grip. There is a bed that hangs in the open air, warm water after dark, and time enough to hear each other.",
     "feature": "A hammock bed on a wooded bluff",
     "description": "Settle into a hammock bed at the edge of a wooded bluff. The outdoor shower and private hot tub bring the best parts of the day out into the trees.",
     "amenities": [
@@ -75,6 +81,8 @@
     "rating": 4.88,
     "reviews": 239,
     "favorite": true,
+    "line": "Pink skies, then the main feature.",
+    "story": "Spend the day doing almost nothing, beautifully. When the last color leaves the sky, close the canvas, choose a film and let the night play out.",
     "feature": "Pool afternoons and projector nights",
     "description": "Trade the hammock chairs for a dip in the cowboy pool, then draw the tent closed for a movie on the projector. A king bed and en-suite shower make it easy to settle in.",
     "amenities": [
@@ -97,6 +105,8 @@
     "rating": 4.85,
     "reviews": 312,
     "favorite": false,
+    "line": "Golden hour, under canvas.",
+    "story": "The oaks hold on to the evening here. Sway until supper, then slip beneath the canvas, where the lamps are low and the film is your choice.",
     "feature": "A king bed and movies under canvas",
     "description": "Pull up a hammock chair and let the afternoon pass. Come evening, the canvas walls frame a king bed and a projector for a private movie night.",
     "amenities": [
@@ -119,6 +129,8 @@
     "rating": 4.87,
     "reviews": 351,
     "favorite": false,
+    "line": "Ten feet closer to the stars.",
+    "story": "Leave the ground, and most of your thoughts with it. Up in the canopy the breeze does the talking, and morning arrives through the leaves.",
     "feature": "A canvas treehouse ten feet up",
     "description": "Climb up to a canvas tent raised about ten feet above the ground. Start the day in the outdoor shower, or stretch out in a hammock chair and watch the trees.",
     "amenities": [
@@ -142,6 +154,8 @@
     "rating": 4.81,
     "reviews": 295,
     "favorite": false,
+    "line": "Supper with the horizon.",
+    "story": "A little house under a very big sky. Cook something slow, carry it up above the roofline, and stay until the color has gone and nobody wants to go in.",
     "feature": "An observation deck above a tiny home",
     "description": "Bring supper up to the observation deck. With a full kitchen, a soaking tub and a sofa that opens into a California king bed, this little house has room for four.",
     "amenities": [
@@ -163,6 +177,8 @@
     "rating": 4.77,
     "reviews": 111,
     "favorite": true,
+    "line": "Small house. Wide-open days.",
+    "story": "Pack light and bring the long book. There is a loft for the chapters you’ve been saving, cool water for the hours between, and a fence around the whole idea.",
     "feature": "A reading loft and a private pool deck",
     "description": "Bring a book for the reading loft and a towel for the cowboy pool. A fenced deck gives you space outdoors, while the king bed sits up in the loft.",
     "amenities": [
@@ -184,6 +200,8 @@
     "rating": 4.82,
     "reviews": 266,
     "favorite": true,
+    "line": "Gather until the fire goes quiet.",
+    "story": "One fire, and the people you’d choose again. Days start late at the green house and end later, with somebody telling the story better than it happened.",
     "feature": "A backyard made for fireside evenings",
     "description": "Also known as the Green House, this two-bedroom cottage sits on a shared ten-acre property. Set up a yard game, light the charcoal grill and gather around the fire pit after dinner.",
     "amenities": [
@@ -207,6 +225,8 @@
     "rating": 4.87,
     "reviews": 105,
     "favorite": true,
+    "line": "Every good house keeps a secret.",
+    "story": "Somewhere behind an ordinary wall, the evening is already poured. Find the passage. Find your people. The rest of the house will wait.",
     "feature": "A secret passage to a private speakeasy",
     "description": "On more than ten acres, this five-bedroom house gives a group room to spread out. There’s an upstairs bunkroom, a pair of hot tubs and a speakeasy hidden beyond a secret passage.",
     "amenities": [

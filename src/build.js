@@ -1,8 +1,8 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { about, collection, contact, experiences, extras, faqs, home, missing, unit } from './pages.js';
-import { amenities, escapeHtml as h, footer, header, json, portraitMedia, stayPath } from './components.js';
+import { about, collection, contact, experiences, extras, faqs, heroLayers, heroSizes, home, missing, unit } from './pages.js';
+import { amenities, escapeHtml as h, footer, header, json, stayPath } from './components.js';
 import { airbnbListing } from './booking.js';
 import { faqFor, instagram } from '../data/editorial.js';
 import { resolveStay } from '../netlify/lib/stay-api.js';
@@ -44,7 +44,6 @@ function rental(stay) {
   };
 }
 
-const poster = stays.find(stay => stay.slug === 'treehouse-serenity-dome').photos[0];
 const bundle = stays.find(stay => stay.slug === 'lunar-dome').photos[4].bundle;
 const pages = [
   {path:'/',title:'Stay Eden | Private Hill Country Stays in Fredericksburg, Texas',
@@ -69,9 +68,9 @@ const pages = [
     description:'Find answers about privacy, cowboy pools, service animals, group sizes, booking and early check-in at Stay Eden near Fredericksburg.',
     image:stays[3].photos[0],render:() => faqs(faq),schema:{'@type':'FAQPage',mainEntity:faq.map(([name,text]) =>
       ({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}},
-  ...stays.map(stay => ({path:stayPath(stay), title:stay.name + ' | Fredericksburg, TX | Stay Eden',
+  ...stays.map((stay, i) => ({path:stayPath(stay), title:stay.name + ' | Fredericksburg, TX | Stay Eden',
     description:`${stay.name} is a ${stay.type.toLowerCase()} for ${stay.guests} guests near Fredericksburg. ${stay.feature}. Explore photos, amenities and guest ratings.`,
-    image:stay.photos[0],render:() => unit(stay, bundle),schema:rental(stay),overPhoto:true,live:stay.live,
+    image:stay.photos[0],render:() => unit(stay, bundle, stays[(i + 1) % stays.length]),schema:rental(stay),overPhoto:true,live:stay.live,
     breadcrumbs:['Home','The stays',stay.name].map((name,i) => ({'@type':'ListItem',position:i+1,name,item:absolute(['/', '/stays/', stayPath(stay)][i])}))}))
 ];
 
@@ -81,8 +80,8 @@ function document(page) {
   const schema = page.schema || {'@type':'WebPage', name:page.title, url:pageUrl, about:{'@id':primary}};
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-${page.path === '/' ? `<link rel="preload" as="image" type="image/avif" imagesrcset="${poster.portrait}" imagesizes="100vw" media="${portraitMedia}" fetchpriority="high">
-<link rel="preload" as="image" type="image/avif" imagesrcset="${poster.wide}" imagesizes="100vw" media="not all and ${portraitMedia}" fetchpriority="high">` : ''}
+${page.path === '/' ? `<link rel="preload" as="image" type="image/avif" imagesrcset="${heroLayers.back}" imagesizes="${heroSizes}" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" imagesrcset="${heroLayers.front}" imagesizes="${heroSizes}" fetchpriority="high">` : ''}
 <title>${h(page.title)}</title><meta name="description" content="${h(page.description)}">
 ${page.missing ? '' : `<link rel="canonical" href="${h(pageUrl)}">`}${indexable && !page.missing ? '' : '<meta name="robots" content="noindex, follow">'}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Stay Eden">
@@ -90,10 +89,9 @@ ${page.missing ? '' : `<link rel="canonical" href="${h(pageUrl)}">`}${indexable 
 <meta property="og:url" content="${h(pageUrl)}"><meta property="og:image" content="${h(absolute(image.src.replace('/images/','/social/').replace('.webp','.jpg')))}">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${h(image.alt)}"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#17261e"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#0d0c10"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" ${page.path === '/' ? 'media="(min-width: 901px)" ' : ''}href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-${page.path !== '/' && !page.breadcrumbs ? '<link rel="preload" href="/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>' : ''}
+<link rel="preload" href="/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 ${page.breadcrumbs ? '<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>' : ''}
 <script src="/site.js" defer></script>

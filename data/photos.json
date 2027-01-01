@@ -13,7 +13,9 @@
         "focus": "62% 34%",
         "from": "scale(1.065) translateX(-2%)",
         "to": "scale(1.12) translateX(0%)"
-      }
+      },
+      "caption": "Home, a little closer to the stars.",
+      "tone": "#423f43"
     },
     {
       "src": "/images/serenity-2.webp",
@@ -21,28 +23,36 @@
       "width": 1440,
       "height": 1080,
       "alt": "Two stools at the breakfast counter overlooking trees through the dome window",
-      "wide": "/images/serenity-2-wide-640.avif 640w, /images/serenity-2-wide-960.avif 960w, /images/serenity-2-wide-1280.avif 1280w, /images/serenity-2-wide-2560.avif 2560w"
+      "wide": "/images/serenity-2-wide-640.avif 640w, /images/serenity-2-wide-960.avif 960w, /images/serenity-2-wide-1280.avif 1280w, /images/serenity-2-wide-2560.avif 2560w",
+      "caption": "Breakfast takes its time here.",
+      "tone": "#9b8a7a"
     },
     {
       "src": "/images/serenity-3.webp",
       "small": "/images/serenity-3-640.webp",
       "width": 1440,
       "height": 956,
-      "alt": "Open-air bed, hot tub and round stock tank pool beneath the deck"
+      "alt": "Open-air bed, hot tub and round stock tank pool beneath the deck",
+      "caption": "Three ways to lose an afternoon.",
+      "tone": "#7e7c7a"
     },
     {
       "src": "/images/serenity-4.webp",
       "small": "/images/serenity-4-640.webp",
       "width": 1440,
       "height": 1080,
-      "alt": "A white soaking tub beside a natural wood slab and curtain"
+      "alt": "A white soaking tub beside a natural wood slab and curtain",
+      "caption": "Warm water. Nowhere to be.",
+      "tone": "#bfb9b2"
     },
     {
       "src": "/images/serenity-5.webp",
       "small": "/images/serenity-5-640.webp",
       "width": 1440,
       "height": 967,
-      "alt": "The low sun shining through the trees across Serenity Dome’s deck"
+      "alt": "The low sun shining through the trees across Serenity Dome’s deck",
+      "caption": "The sun leaves slowly. So can you.",
+      "tone": "#595249"
     }
   ],
   "1127854231536656999": [
@@ -59,28 +69,36 @@
         "focus": "46% 48%",
         "from": "scale(1.055) translateX(2%)",
         "to": "scale(1.11) translateX(0%)"
-      }
+      },
+      "caption": "A small moon, caught in the branches.",
+      "tone": "#312e31"
     },
     {
       "src": "/images/lunar-2.webp",
       "small": "/images/lunar-2-640.webp",
       "width": 1440,
       "height": 2109,
-      "alt": "A round shower head above a timber-walled outdoor shower"
+      "alt": "A round shower head above a timber-walled outdoor shower",
+      "caption": "Rain, on request.",
+      "tone": "#9c8b80"
     },
     {
       "src": "/images/lunar-3.webp",
       "small": "/images/lunar-3-640.webp",
       "width": 1440,
       "height": 2157,
-      "alt": "White bed beneath geometric ceiling panels with warm reading lights"
+      "alt": "White bed beneath geometric ceiling panels with warm reading lights",
+      "caption": "Sleep as if the world had been turned down.",
+      "tone": "#bfb4ad"
     },
     {
       "src": "/images/lunar-4.webp",
       "small": "/images/lunar-4-640.webp",
       "width": 1440,
       "height": 1080,
-      "alt": "The illuminated dome and its elevated deck seen from the trees at night"
+      "alt": "The illuminated dome and its elevated deck seen from the trees at night",
+      "caption": "Somebody left the moon on.",
+      "tone": "#171d25"
     },
     {
       "src": "/images/lunar-5.webp",
@@ -93,7 +111,9 @@
         "width": 565,
         "height": 520,
         "alt": "A single glass of red wine on a wicker deck table at Lunar Dome"
-      }
+      },
+      "caption": "The second glass is the good one.",
+      "tone": "#7e7e50"
     }
   ],
   "848793194923498250": [
@@ -105,28 +125,36 @@
       "alt": "Cloud Dome lit from inside at dusk with a round hot tub next to the deck",
       "medium": "/images/cloud-1-960.webp",
       "wide": "/images/cloud-1-wide-640.avif 640w, /images/cloud-1-wide-960.avif 960w, /images/cloud-1-wide-1280.avif 1280w, /images/cloud-1-wide-1800.avif 1800w",
-      "portrait": "/images/cloud-1-portrait-480.avif 480w, /images/cloud-1-portrait-675.avif 675w"
+      "portrait": "/images/cloud-1-portrait-480.avif 480w, /images/cloud-1-portrait-675.avif 675w",
+      "caption": "Blue hour, and all of it yours.",
+      "tone": "#484449"
     },
     {
       "src": "/images/cloud-2.webp",
       "small": "/images/cloud-2-640.webp",
       "width": 1440,
       "height": 961,
-      "alt": "Bed beside a wall of triangular windows looking into the woods"
+      "alt": "Bed beside a wall of triangular windows looking into the woods",
+      "caption": "Morning finds you first.",
+      "tone": "#a19d99"
     },
     {
       "src": "/images/cloud-3.webp",
       "small": "/images/cloud-3-640.webp",
       "width": 1440,
       "height": 961,
-      "alt": "A round hot tub bubbling below Cloud Dome’s deck"
+      "alt": "A round hot tub bubbling below Cloud Dome’s deck",
+      "caption": "Let the day dissolve.",
+      "tone": "#737c81"
     },
     {
       "src": "/images/cloud-4.webp",
       "small": "/images/cloud-4-640.webp",
       "width": 1440,
       "height": 2157,
-      "alt": "Outdoor shower enclosed by cedar-colored boards"
+      "alt": "Outdoor shower enclosed by cedar-colored boards",
+      "caption": "Sky for a ceiling.",
+      "tone": "#c58b5b"
     }
   ],
   "847842029650472730": [
@@ -143,21 +171,27 @@
         "focus": "48% 52%",
         "from": "scale(1.13) translateX(2%)",
         "to": "scale(1.055) translateX(0%)"
-      }
+      },
+      "caption": "The sky puts on the show. You have the good seats.",
+      "tone": "#5a4b47"
     },
     {
       "src": "/images/cherry-2.webp",
       "small": "/images/cherry-2-640.webp",
       "width": 1440,
       "height": 961,
-      "alt": "Bed and seating area under the high white canvas roof"
+      "alt": "Bed and seating area under the high white canvas roof",
+      "caption": "A softer kind of wild.",
+      "tone": "#978f88"
     },
     {
       "src": "/images/cherry-3.webp",
       "small": "/images/cherry-3-640.webp",
       "width": 1440,
       "height": 961,
-      "alt": "Patterned tile beside a white basin inside the tent"
+      "alt": "Patterned tile beside a white basin inside the tent",
+      "caption": "Small rituals, unhurried.",
+      "tone": "#9f9993"
     },
     {
       "src": "/images/cherry-4.webp",
@@ -165,7 +199,9 @@
       "width": 1440,
       "height": 961,
       "alt": "Wooded deck with a hammock and two chairs outside Cherry Cove",
-      "wide": "/images/cherry-4-wide-640.avif 640w, /images/cherry-4-wide-960.avif 960w, /images/cherry-4-wide-1280.avif 1280w, /images/cherry-4-wide-2048.avif 2048w"
+      "wide": "/images/cherry-4-wide-640.avif 640w, /images/cherry-4-wide-960.avif 960w, /images/cherry-4-wide-1280.avif 1280w, /images/cherry-4-wide-2048.avif 2048w",
+      "caption": "An afternoon with no edges.",
+      "tone": "#716d61"
     }
   ],
   "849204946415304899": [
@@ -177,14 +213,18 @@
       "alt": "Oak Retreat’s open tent glowing among tree trunks at dusk",
       "medium": "/images/oak-1-960.webp",
       "wide": "/images/oak-1-wide-640.avif 640w, /images/oak-1-wide-960.avif 960w, /images/oak-1-wide-1280.avif 1280w, /images/oak-1-wide-2048.avif 2048w",
-      "portrait": "/images/oak-1-portrait-480.avif 480w, /images/oak-1-portrait-767.avif 767w"
+      "portrait": "/images/oak-1-portrait-480.avif 480w, /images/oak-1-portrait-767.avif 767w",
+      "caption": "Come in. The light is on.",
+      "tone": "#58494a"
     },
     {
       "src": "/images/oak-2.webp",
       "small": "/images/oak-2-640.webp",
       "width": 1440,
       "height": 960,
-      "alt": "Canvas bedroom with a brown sofa, yellow cushions and a wood-paneled wall"
+      "alt": "Canvas bedroom with a brown sofa, yellow cushions and a wood-paneled wall",
+      "caption": "Indoors, barely.",
+      "tone": "#9b8f7e"
     },
     {
       "src": "/images/oak-3.webp",
@@ -192,14 +232,18 @@
       "width": 1440,
       "height": 960,
       "alt": "A hammock and bubbling hot tub beside the lit tent on the deck",
-      "wide": "/images/oak-3-wide-640.avif 640w, /images/oak-3-wide-960.avif 960w, /images/oak-3-wide-1440.avif 1440w, /images/oak-3-wide-2048.avif 2048w"
+      "wide": "/images/oak-3-wide-640.avif 640w, /images/oak-3-wide-960.avif 960w, /images/oak-3-wide-1440.avif 1440w, /images/oak-3-wide-2048.avif 2048w",
+      "caption": "Stay for the last color.",
+      "tone": "#4c4a52"
     },
     {
       "src": "/images/oak-4.webp",
       "small": "/images/oak-4-640.webp",
       "width": 1440,
       "height": 959,
-      "alt": "White bathroom sink and gold-toned fixtures inside Oak Retreat"
+      "alt": "White bathroom sink and gold-toned fixtures inside Oak Retreat",
+      "caption": "Begin again, slowly.",
+      "tone": "#9d948a"
     }
   ],
   "849201607008940892": [
@@ -211,28 +255,36 @@
       "alt": "Pecan Haven’s illuminated tent on a raised platform with the hot tub below",
       "medium": "/images/pecan-1-960.webp",
       "wide": "/images/pecan-1-wide-640.avif 640w, /images/pecan-1-wide-960.avif 960w, /images/pecan-1-wide-1280.avif 1280w, /images/pecan-1-wide-1800.avif 1800w",
-      "portrait": "/images/pecan-1-portrait-480.avif 480w, /images/pecan-1-portrait-675.avif 675w"
+      "portrait": "/images/pecan-1-portrait-480.avif 480w, /images/pecan-1-portrait-675.avif 675w",
+      "caption": "A lantern, hung in the trees.",
+      "tone": "#4f4737"
     },
     {
       "src": "/images/pecan-2.webp",
       "small": "/images/pecan-2-640.webp",
       "width": 1440,
       "height": 961,
-      "alt": "Open canvas bedroom facing the deck seating and fire table"
+      "alt": "Open canvas bedroom facing the deck seating and fire table",
+      "caption": "Wake up already outside.",
+      "tone": "#717668"
     },
     {
       "src": "/images/pecan-3.webp",
       "small": "/images/pecan-3-640.webp",
       "width": 1440,
       "height": 961,
-      "alt": "A hot tub tucked beneath the deck among the trees"
+      "alt": "A hot tub tucked beneath the deck among the trees",
+      "caption": "The quiet underneath.",
+      "tone": "#69593f"
     },
     {
       "src": "/images/pecan-4.webp",
       "small": "/images/pecan-4-640.webp",
       "width": 1440,
       "height": 962,
-      "alt": "Bedroom with white bedding and blue cushions beneath the canvas ridge"
+      "alt": "Bedroom with white bedding and blue cushions beneath the canvas ridge",
+      "caption": "Deep sleep, high up.",
+      "tone": "#a59a8d"
     }
   ],
   "777658491851767659": [
@@ -245,28 +297,36 @@
       "medium": "/images/walnut-1-960.webp",
       "wide": "/images/walnut-1-wide-640.avif 640w, /images/walnut-1-wide-960.avif 960w, /images/walnut-1-wide-1024.avif 1024w",
       "portrait": "/images/walnut-1-portrait-384.avif 384w",
-      "framed": true
+      "framed": true,
+      "caption": "A room made of morning.",
+      "tone": "#aea599"
     },
     {
       "src": "/images/walnut-2.webp",
       "small": "/images/walnut-2-640.webp",
       "width": 1440,
       "height": 961,
-      "alt": "Hot tub and wooden stairs to the upper deck beside the tiny home"
+      "alt": "Hot tub and wooden stairs to the upper deck beside the tiny home",
+      "caption": "Steam, leaves and no plans.",
+      "tone": "#a19b94"
     },
     {
       "src": "/images/walnut-3.webp",
       "small": "/images/walnut-3-640.webp",
       "width": 1440,
       "height": 961,
-      "alt": "Sunlit bed with wraparound windows and a wood ceiling"
+      "alt": "Sunlit bed with wraparound windows and a wood ceiling",
+      "caption": "The light is up early. You needn’t be.",
+      "tone": "#bc9d88"
     },
     {
       "src": "/images/walnut-4.webp",
       "small": "/images/walnut-4-640.webp",
       "width": 1440,
       "height": 961,
-      "alt": "A pair of chairs on the shaded deck overlooking the trees"
+      "alt": "A pair of chairs on the shaded deck overlooking the trees",
+      "caption": "Two chairs and a long horizon.",
+      "tone": "#8e846e"
     }
   ],
   "1451104893033342131": [
@@ -279,28 +339,36 @@
       "medium": "/images/cozy-1-960.webp",
       "wide": "/images/cozy-1-wide-640.avif 640w, /images/cozy-1-wide-960.avif 960w, /images/cozy-1-wide-1024.avif 1024w",
       "portrait": "/images/cozy-1-portrait-432.avif 432w",
-      "framed": true
+      "framed": true,
+      "caption": "Small house. Enormous afternoon.",
+      "tone": "#9a8c7e"
     },
     {
       "src": "/images/cozy-2.webp",
       "small": "/images/cozy-2-640.webp",
       "width": 1440,
       "height": 1920,
-      "alt": "Tiny home interior with tall windows, a compact kitchen and pink door"
+      "alt": "Tiny home interior with tall windows, a compact kitchen and pink door",
+      "caption": "Everything you need, and a little nerve.",
+      "tone": "#9b9387"
     },
     {
       "src": "/images/cozy-3.webp",
       "small": "/images/cozy-3-640.webp",
       "width": 1440,
       "height": 2200,
-      "alt": "Two woven hanging chairs on the wooden deck"
+      "alt": "Two woven hanging chairs on the wooden deck",
+      "caption": "Sway until the story ends.",
+      "tone": "#bca691"
     },
     {
       "src": "/images/cozy-4.webp",
       "small": "/images/cozy-4-640.webp",
       "width": 1440,
       "height": 961,
-      "alt": "Raised sleeping area framed by wide windows on both sides"
+      "alt": "Raised sleeping area framed by wide windows on both sides",
+      "caption": "Read until the page goes soft.",
+      "tone": "#a0a299"
     }
   ],
   "826746887758192914": [
@@ -313,7 +381,9 @@
       "medium": "/images/grun-1-960.webp",
       "wide": "/images/grun-1-wide-640.avif 640w, /images/grun-1-wide-960.avif 960w, /images/grun-1-wide-1024.avif 1024w",
       "portrait": "/images/grun-1-portrait-384.avif 384w",
-      "framed": true
+      "framed": true,
+      "caption": "The house at the end of the hurry.",
+      "tone": "#6e6b76"
     },
     {
       "src": "/images/grun-2.webp",
@@ -321,21 +391,27 @@
       "width": 1440,
       "height": 961,
       "alt": "Adirondack chairs gathered around the lit fire pit behind the cottage",
-      "wide": "/images/grun-2-wide-640.avif 640w, /images/grun-2-wide-960.avif 960w, /images/grun-2-wide-1024.avif 1024w"
+      "wide": "/images/grun-2-wide-640.avif 640w, /images/grun-2-wide-960.avif 960w, /images/grun-2-wide-1024.avif 1024w",
+      "caption": "Where the stories get longer.",
+      "tone": "#506e90"
     },
     {
       "src": "/images/grun-3.webp",
       "small": "/images/grun-3-640.webp",
       "width": 1440,
       "height": 961,
-      "alt": "Living room with a blue sofa and stone fireplace beside the stairs"
+      "alt": "Living room with a blue sofa and stone fireplace beside the stairs",
+      "caption": "Shoes off. Everyone in.",
+      "tone": "#b8aa9b"
     },
     {
       "src": "/images/grun-4.webp",
       "small": "/images/grun-4-640.webp",
       "width": 1440,
       "height": 961,
-      "alt": "White bedroom with a natural wood headboard and an exposed ceiling beam"
+      "alt": "White bedroom with a natural wood headboard and an exposed ceiling beam",
+      "caption": "Sunday, any day of the week.",
+      "tone": "#c2bcb8"
     }
   ],
   "970532583694054346": [
@@ -348,35 +424,45 @@
       "medium": "/images/tavern-1-960.webp",
       "wide": "/images/tavern-1-wide-640.avif 640w, /images/tavern-1-wide-960.avif 960w, /images/tavern-1-wide-1024.avif 1024w",
       "portrait": "/images/tavern-1-portrait-384.avif 384w",
-      "framed": true
+      "framed": true,
+      "caption": "A long porch for a longer evening.",
+      "tone": "#6f788e"
     },
     {
       "src": "/images/tavern-2.webp",
       "small": "/images/tavern-2-640.webp",
       "width": 1440,
       "height": 961,
-      "alt": "Dark wood ceiling and mirrored bar in the speakeasy"
+      "alt": "Dark wood ceiling and mirrored bar in the speakeasy",
+      "caption": "You were never here.",
+      "tone": "#7a503e"
     },
     {
       "src": "/images/tavern-3.webp",
       "small": "/images/tavern-3-640.webp",
       "width": 1440,
       "height": 961,
-      "alt": "Stone fireplace and a long dining table opening to glass doors"
+      "alt": "Stone fireplace and a long dining table opening to glass doors",
+      "caption": "One table. Everyone you love.",
+      "tone": "#a99a8a"
     },
     {
       "src": "/images/tavern-4.webp",
       "small": "/images/tavern-4-640.webp",
       "width": 1440,
       "height": 961,
-      "alt": "Freestanding white tub and glass shower in the tiled bathroom"
+      "alt": "Freestanding white tub and glass shower in the tiled bathroom",
+      "caption": "An hour that belongs to you.",
+      "tone": "#aba9a4"
     },
     {
       "src": "/images/tavern-5.webp",
       "small": "/images/tavern-5-640.webp",
       "width": 1440,
       "height": 961,
-      "alt": "Two round hot tubs inside a wood-paneled pavilion strung with lights"
+      "alt": "Two round hot tubs inside a wood-paneled pavilion strung with lights",
+      "caption": "The party, at a simmer.",
+      "tone": "#885944"
     }
   ]
 }

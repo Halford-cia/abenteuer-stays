@@ -1,110 +1,19 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-function setupFrames() {
-  const scene = document.querySelector('[data-scene]');
-  if (!scene) return;
-  const hero = scene.closest('.hero');
-  const frames = [...hero.querySelectorAll('template')];
-  const controls = hero.querySelector('.frame-controls');
-  const caption = hero.querySelector('[data-caption]');
-  const play = controls.querySelector('[data-play]');
-  const status = hero.querySelector('[data-frame-status]');
-  const poster = scene.firstElementChild;
-  let current = poster;
-  let index = 0;
-  let paused = false;
-  let visible = true;
-  let timer;
-  let version = 0;
-
-  function describe(manual = false) {
-    const name = frames[index].dataset.frameName;
-    caption.textContent = name;
-    caption.href = frames[index].dataset.frameUrl;
-    hero.querySelector('[data-counter]').textContent = String(index + 1).padStart(2, '0') + ' / ' + String(frames.length).padStart(2, '0');
-    if (manual) status.textContent = 'Featured stay ' + (index + 1) + ' of ' + frames.length + '. ' + name;
-  }
-
-  function schedule() {
-    clearTimeout(timer);
-    const playing = !paused && visible && !document.hidden && document.activeElement !== caption && !reducedMotion.matches;
-    hero.classList.toggle('playing', playing);
-    const action = paused ? 'Play' : 'Pause';
-    play.dataset.cursor = action;
-    play.setAttribute('aria-label', action + ' slideshow');
-    play.querySelector('[data-glyph]').textContent = paused ? '▶' : 'Ⅱ';
-    if (playing) timer = setTimeout(() => advance(false), 6800);
-  }
-
-  async function advance(manual) {
-    const request = ++version;
-    const next = (index + 1) % frames.length;
-    const shot = frames[next].content.firstElementChild.cloneNode(true);
-    shot.setAttribute('aria-hidden', 'true');
-    const img = shot.querySelector('img');
-    img.loading = 'eager';
-    scene.append(shot);
-    try { await img.decode(); } catch { shot.remove(); if (request === version) schedule(); return; }
-    if (request !== version || reducedMotion.matches || (!manual && (paused || !visible || document.hidden || document.activeElement === caption))) {
-      shot.remove();
-      return;
-    }
-    const previous = current;
-    shot.getBoundingClientRect();
-    shot.classList.add('current');
-    shot.removeAttribute('aria-hidden');
-    previous.setAttribute('aria-hidden', 'true');
-    previous.classList.replace('current', 'outgoing');
-    current = shot;
-    index = next;
-    setTimeout(() => { if (previous !== current) previous.remove(); }, 1650);
-    describe(manual);
-    schedule();
-  }
-
-  function togglePlay() {
-    if (reducedMotion.matches) return;
-    paused = !paused;
-    version++;
-    schedule();
-  }
-  play.addEventListener('click', togglePlay);
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  let mouseOnBackdrop = false;
-  hero.addEventListener('pointerdown', event => {
-    mouseOnBackdrop = finePointer.matches && event.pointerType === 'mouse' && event.button === 0 && event.target === hero;
-  });
-  hero.addEventListener('pointercancel', () => { mouseOnBackdrop = false; });
-  hero.addEventListener('click', event => {
-    if (mouseOnBackdrop && event.target === hero && event.detail > 0) togglePlay();
-    mouseOnBackdrop = false;
-  });
-  controls.querySelector('[data-next]').addEventListener('click', () => {
-    clearTimeout(timer);
-    advance(true);
-  });
-  function configure() {
-    version++;
-    controls.hidden = reducedMotion.matches;
-    if (reducedMotion.matches) {
-      scene.replaceChildren(poster);
-      current = poster;
-      current.classList.remove('outgoing');
-      current.classList.add('current');
-      current.removeAttribute('aria-hidden');
-      index = 0;
-      describe();
-    }
-    schedule();
-  }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(hero);
-  }
-  caption.addEventListener('focus', schedule);
-  caption.addEventListener('blur', () => requestAnimationFrame(schedule));
-  document.addEventListener('visibilitychange', schedule);
-  reducedMotion.addEventListener('change', configure);
-  configure();
+// The sky, the headline and the tent drift at different depths as the mouse moves.
+function setupHero() {
+  const hero = document.querySelector('[data-hero]');
+  const fine = matchMedia('(hover:hover) and (pointer:fine)');
+  if (!hero) return;
+  let frame = 0;
+  hero.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !fine.matches || reducedMotion.matches || frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      hero.style.setProperty('--px', (event.clientX / innerWidth - .5).toFixed(3));
+      hero.style.setProperty('--py', (event.clientY / innerHeight - .5).toFixed(3));
+    });
+  }, {passive:true});
 }
 
 function setupFilters() {
@@ -214,7 +123,7 @@ function setupGallery() {
       previous.classList.remove('current');
       setTimeout(() => previous.remove(), 400);
     }
-    dialog.querySelector('[data-gallery-status]').textContent = (selected + 1) + ' / ' + links.length + ' · ' + image.alt;
+    dialog.querySelector('[data-gallery-status]').textContent = (selected + 1) + ' / ' + links.length + ' · ' + link.dataset.caption;
     const preload = new Image();
     preload.src = links[(selected + 1) % links.length].href;
   }
@@ -259,7 +168,7 @@ function setupReveals() {
       observer.unobserve(target);
     }
   }, {threshold:0.03});
-  document.querySelectorAll('.stay-card, .guide-entry, .feature-photo, .chapter-copy, .chapter-shot').forEach(el => {
+  document.querySelectorAll('.stay-card, .guide-entry, .feature-photo, .unit-spread, .gallery figure').forEach(el => {
     if (el.getBoundingClientRect().top < innerHeight && !el.hidden) return;
     el.classList.add('reveal');
     observer.observe(el);
@@ -299,12 +208,7 @@ function setupIndex() {
   index.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse') return;
     select(event.target.closest('.index-link'));
-    if (reducedMotion.matches) return;
-    const rect = index.getBoundingClientRect();
-    const progress = (event.clientY - rect.top) / rect.height - .5;
-    index.style.setProperty('--follow', Math.round(progress * 64) + 'px');
   }, {passive:true});
-  index.addEventListener('pointerleave', () => index.style.removeProperty('--follow'));
   update();
 }
 
@@ -359,7 +263,7 @@ function setupCursor() {
       if (!surface && target.closest('h1, h2, h3, p, dd, dt, .amenities li')) { hide(); return; }
       if (rx === undefined) { rx = x; ry = y; }
       document.body.classList.add('custom-pointer');
-      const next = surface?.dataset.cursor || (target.matches('.hero') ? target.querySelector('[data-play]').dataset.cursor : '');
+      const next = surface?.dataset.cursor || '';
       if (next !== label.textContent) {
         label.textContent = next;
         if (next) label.animate([{clipPath:'inset(100% 0 0)'},{clipPath:'inset(0)'}], {duration:200});
@@ -397,7 +301,7 @@ document.addEventListener('click', event => { if (!menu.contains(event.target)) 
 menu.addEventListener('keydown', event => {
   if (event.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); }
 });
-setupFrames();
+setupHero();
 setupIndex();
 setupFilters();
 setupGallery();
