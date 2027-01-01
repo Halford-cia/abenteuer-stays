@@ -15,7 +15,7 @@ export function bookingPanel(stay) {
     `<option value="${i + 1}"${i === 1 ? ' selected' : ''}>${i + 1}</option>`).join('');
   const live = stay.live ? ` data-live="/api/stays/${stay.slug}"` : '';
   return `<aside class="booking-panel" id="availability" aria-labelledby="booking-title"${live}>
-    <h2 id="booking-title">Your dates.</h2>
+    <h2 id="booking-title">Your dates</h2>
     <button type="button" class="calendar-trigger text-link" data-calendar-open hidden>Choose on calendar</button>
     <form action="${url}" method="get" class="booking-form">
       <div class="date-fields"><label>Check-in<input type="date" name="check_in" required></label>
@@ -24,6 +24,7 @@ export function bookingPanel(stay) {
       <label>Adults<select name="adults">${options}</select></label>
       <p class="booking-note">Add children and infants on Airbnb.</p>
       <button class="button dark" type="submit">${label}</button>
+      <p class="booking-note">Opens Airbnb with your dates filled in. You’ll see the full price there before you confirm.</p>
     </form><p class="booking-note">${provider} · <a href="${url}">Browse without dates</a></p>
     <details class="bundle-request"><summary>Request the $75 arrival bundle</summary>
       <p>After booking, copy this request into your Airbnb reservation thread.</p>
