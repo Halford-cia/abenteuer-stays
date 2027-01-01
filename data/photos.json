@@ -14,7 +14,7 @@
         "from": "scale(1.065) translateX(-2%)",
         "to": "scale(1.12) translateX(0%)"
       },
-      "caption": "Home, a little closer to the stars.",
+      "caption": "Borrow the treetops for a while.",
       "tone": "#423f43"
     },
     {
@@ -325,7 +325,7 @@
       "width": 1440,
       "height": 961,
       "alt": "A pair of chairs on the shaded deck overlooking the trees",
-      "caption": "Two chairs and a long horizon.",
+      "caption": "Sit until the view knows you.",
       "tone": "#8e846e"
     }
   ],
@@ -340,7 +340,7 @@
       "wide": "/images/cozy-1-wide-640.avif 640w, /images/cozy-1-wide-960.avif 960w, /images/cozy-1-wide-1024.avif 1024w",
       "portrait": "/images/cozy-1-portrait-432.avif 432w",
       "framed": true,
-      "caption": "Small house. Enormous afternoon.",
+      "caption": "Leave the world on the other side.",
       "tone": "#9a8c7e"
     },
     {
@@ -349,7 +349,7 @@
       "width": 1440,
       "height": 1920,
       "alt": "Tiny home interior with tall windows, a compact kitchen and pink door",
-      "caption": "Everything you need, and a little nerve.",
+      "caption": "Room for exactly the right things.",
       "tone": "#9b9387"
     },
     {
