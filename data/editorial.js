@@ -9,7 +9,7 @@ export function faqFor(stays) {
   const noPets = stays.filter(stay => !stay.petsAllowed);
   const tavern = stays.find(stay => stay.slug === 'the-hidden-tavern');
   return [
-    ['Where is Stay Eden?', 'The stays are in the Texas Hill Country near Fredericksburg, wineries and Luckenbach. Allow roughly 15–20 minutes to downtown from the glamping property. The drive varies by home. Check the map on your chosen listing.'],
+    ['Where is Stay Eden?', 'The stays are in the Texas Hill Country near Fredericksburg, wineries and Luckenbach. Allow about 22 minutes to downtown from the glamping property. The drive varies by home. Check the map on your chosen listing.'],
     ['How private are the stays?', 'On the glamping property, the units sit about 150 to 300 feet apart. Each has its own space. The cottages and larger homes have individual listings with more detail about their grounds.'],
     ['Which stays have a cowboy pool?', 'Treehouse Serenity Dome, Lunar Dome, Cherry Cove and Cozy Tiny Home each have a cowboy pool. All ten stays have a private hot tub. The Hidden Tavern has two.'],
     ['Can we bring an animal?', `Airbnb lists pets as welcome at ${names(pets)}. Its house rules list no pets at ${names(noPets)}. Service animals are welcome at all ten stays.`],

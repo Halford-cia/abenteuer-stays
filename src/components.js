@@ -20,7 +20,7 @@ export const mark = `<svg viewBox="0 0 44 48" class="mark" fill="none" stroke="c
 </svg>`;
 const brand = `<a class="brand" href="/" aria-label="Stay Eden home">${mark}<span>Stay Eden</span></a>`;
 export const arrow = side => `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="${side === 'back' ? 'm14 5-7 7 7 7' : 'm10 5 7 7-7 7'}"/></svg>`;
-export const eyebrow = label => `<p class="eyebrow"><span class="short-rule" aria-hidden="true"></span>${escapeHtml(label)}</p>`;
+export const eyebrow = label => `<p class="eyebrow">${escapeHtml(label)}</p>`;
 export const siteLinks = [['/stays/','The stays'],['/experiences/','Field guide'],['/extras/','Stay extras'],['/about/','About'],['/faq/','FAQ'],['/contact/','Contact']];
 
 function link([href, name], route) {
@@ -40,15 +40,18 @@ export function header(route, overPhoto = false) {
 }
 
 export function footer(route) {
-  return `<footer class="site-footer"><div class="shell footer-top"><div>${brand}<p>Fredericksburg, Texas</p></div>
+  return `<footer class="site-footer"><div class="shell footer-top"><div>${brand}<p>Made for the hours after sunset.<br>Fredericksburg, Texas</p></div>
     <nav aria-label="Footer">${siteLinks.map(item => link(item, route)).join('')}</nav></div>
     <div class="shell footer-base"><span>© ${new Date().getUTCFullYear()} Stay Eden · Abenteuer Management</span><a href="https://www.instagram.com/stayeden_fredericksburgtx/">Instagram</a></div></footer>`;
 }
 
+// Splits a passage into words so the stylesheet can light them one by one on scroll.
+export const lit = text => text.split(' ').map((word, i) => `<span class="lit" style="--i:${i}">${escapeHtml(word)}</span>`).join(' ');
+
 export function photo(image, {sizes = '100vw', priority = false, className = ''} = {}) {
   return `<img src="${image.src}" srcset="${image.small} ${Math.min(640, image.width)}w, ${image.medium ? image.medium + " 960w, " : ""}${image.src} ${image.width}w"
     sizes="${sizes}" width="${image.width}" height="${image.height}" alt="${escapeHtml(image.alt)}"
-    class="${className}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+    class="${className}" ${image.tone ? `style="background:${image.tone} url('${image.blur}') center/cover"` : ''} ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
 // The portrait crop is reserved for full-height mobile heroes.
@@ -68,7 +71,7 @@ export function stayCard(stay, {filter = false, priority = false} = {}) {
         ${picture(stay.photos[0], {sizes:'(max-width: 609px) 90vw, (max-width: 959px) 44vw, 30vw', priority})}
       </div>
       <p class="card-meta">${stay.type}<span>·</span>${capacity(stay)}</p>
-      <h3>${stay.name}</h3><p class="card-desc">${stay.feature}</p></a></article>`;
+      <h3>${stay.name}</h3><p class="card-desc">${stay.line}</p></a></article>`;
 }
 
 export function pageIntro(section, title, copy) {

@@ -114,9 +114,44 @@ test('the home index, shared frames and photographic treatments cover every stay
     const sourceWidth = Number(hero.wide.match(/(\d+)w$/)[1]);
     assert.equal(unit.includes('class="unit-hero framed"'), sourceWidth <= 1024);
   }
-  assert.match(home, /<span class="sr-only">Dusk in the Hill Country\.<\/span>/);
-  const poster = photos[stays[0].id][0];
-  for (const srcset of [poster.wide,poster.portrait]) assert.ok(home.includes('imagesrcset="' + srcset + '"'));
+  assert.match(home, /<h1 id="hero-title"><span>Let it<\/span> <span>get dark<\/span><\/h1>/);
+  for (const layer of ['back', 'front']) {
+    const srcset = home.match(new RegExp('class="hero-' + layer + '"[^>]*srcset="([^"]+)"'))[1];
+    assert.ok(home.includes('imagesrcset="' + srcset + '"'));
+  }
+});
+
+test('guests read an evocative line for each photo while screen readers get a description of it', () => {
+  const captions = Object.values(photos).flat().map(image => image.caption);
+  assert.equal(new Set(captions).size, captions.length);
+  for (const stay of stays) {
+    const html = htmlFor('/stays/' + stay.slug + '/');
+    for (const image of photos[stay.id]) {
+      assert.ok(image.caption && image.caption !== image.alt);
+      assert.ok(html.includes('<figcaption>' + image.caption + '</figcaption>'), image.caption);
+      assert.ok(html.includes('data-caption="' + image.caption + '"'));
+      assert.ok(html.includes('alt="' + image.alt + '"'));
+    }
+    assert.ok(stay.line && stay.story && html.includes(stay.description), stay.name);
+  }
+});
+
+test('photos show a small blurred placeholder while they load', () => {
+  for (const image of Object.values(photos).flat()) {
+    assert.match(image.blur, /^data:image\/webp;base64,[A-Za-z0-9+/=]+$/);
+    assert.ok(image.blur.length < 500, image.src);
+  }
+  assert.match(read('netlify.toml'), /img-src 'self' data:/);
+});
+
+test('the homepage guest finder leads to the filtered collection and the site policy allows it', () => {
+  const home = htmlFor('/');
+  assert.match(home, /<form class="finder" action="\/stays\/#collection" method="get">/);
+  const values = [...home.match(/<select id="finder-guests"[\s\S]*?<\/select>/)[0].matchAll(/value="(\d+)"/g)].map(m => Number(m[1]));
+  const offered = htmlFor('/stays/');
+  for (const value of values) assert.ok(offered.includes('<option value="' + value + '">'));
+  assert.equal(Math.max(...values), Math.max(...stays.map(stay => stay.guests)));
+  assert.match(read('netlify.toml'), /form-action 'self' https:\/\/www\.airbnb\.com"/);
 });
 
 test('only explicit production origins are indexable, and the error page has no canonical', () => {
